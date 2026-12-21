@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useMemo } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Container from "@/components/Container";
 import { cn } from "@/lib/cn";
 
@@ -46,8 +45,6 @@ function Hero({
   h1,
   sub,
   media,
-  primaryCta,
-  secondaryCta,
   slides,
 }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -160,7 +157,7 @@ function Hero({
         <h1
           key={`title-${currentSlide}`}
           className={cn(
-            "hero-fade-1 mt-3 max-w-4xl text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold !text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] leading-tight transition-all duration-700 ease-out",
+            "hero-fade-1 mt-3 max-w-4xl text-base sm:text-lg md:text-xl lg:text-2xl font-semibold !text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] leading-tight transition-all duration-700 ease-out",
             isAnimating
               ? "opacity-0 translate-y-2.5"
               : "opacity-100 translate-y-0",
@@ -183,28 +180,6 @@ function Hero({
         >
           {active.sub}
         </p>
-
-        {/* Action CTAs configured from Admin Panel */}
-        {(primaryCta?.label || secondaryCta?.label) && (
-          <div className="hero-fade-2 mt-5 flex flex-wrap items-center gap-3">
-            {primaryCta?.label && (
-              <Link
-                href={primaryCta.href || "/request-for-quotation"}
-                className="inline-flex items-center justify-center rounded-lg bg-amber-500 hover:bg-amber-400 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 shadow-lg transition-all hover:scale-[1.02] active:scale-[0.98]"
-              >
-                {primaryCta.label}
-              </Link>
-            )}
-            {secondaryCta?.label && (
-              <Link
-                href={secondaryCta.href || "/contact-us"}
-                className="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white backdrop-blur-md transition-all hover:bg-white/20 hover:border-white/40"
-              >
-                {secondaryCta.label}
-              </Link>
-            )}
-          </div>
-        )}
       </Container>
     </section>
   );
