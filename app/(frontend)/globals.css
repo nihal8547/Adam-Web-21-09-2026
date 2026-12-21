@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Roboto:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* ==================================================================
@@ -38,11 +38,11 @@
      download). Nunito (--font-nunito, loaded in layout) is used only for the
      welcome splash. */
   --font-nunito: 'Nunito', ui-sans-serif, system-ui, sans-serif;
-  --font-poppins: 'Poppins', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-roboto: 'Roboto', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   --font-standard:
-    var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-sans: var(--font-poppins), var(--font-standard);
-  --font-display: var(--font-poppins), var(--font-standard);
+    var(--font-roboto), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-roboto), var(--font-standard);
+  --font-display: var(--font-roboto), var(--font-standard);
   --font-arabic: ui-sans-serif, system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
 
   /* Radii */
@@ -115,7 +115,7 @@
     background-color: var(--surface);
     color: var(--body);
     font-family: var(--font-sans);
-    font-weight: 400; /* Poppins Regular for texts */
+    font-weight: 400; /* Roboto Regular for texts */
     font-size: var(--text-base);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
@@ -127,7 +127,7 @@
   }
 
   p {
-    font-weight: 400; /* Poppins Regular */
+    font-weight: 400; /* Roboto Regular */
   }
 
   h1,
@@ -140,7 +140,7 @@
     color: var(--heading);
     letter-spacing: -0.015em;
     line-height: 1.15;
-    font-weight: 600 !important; /* Poppins Semi Bold for titles */
+    font-weight: 600 !important; /* Roboto Semi Bold for titles */
     text-wrap: balance;
   }
 
