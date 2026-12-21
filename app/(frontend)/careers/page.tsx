@@ -47,6 +47,16 @@ export default async function CareersPage() {
               <p key={i}>{p}</p>
             ))}
           </div>
+          <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm text-white/90 backdrop-blur-md">
+            <Icon name="mail" size={16} className="text-amber-400 shrink-0" />
+            <span>Direct HR &amp; Careers Email:</span>
+            <a
+              href="mailto:career@adam.qa"
+              className="font-semibold text-amber-300 hover:text-amber-200 underline underline-offset-4 transition-colors"
+            >
+              career@adam.qa
+            </a>
+          </div>
         </Container>
       </section>
 
@@ -122,6 +132,22 @@ export default async function CareersPage() {
                 We&apos;re always keen to meet talented engineers and technicians. Send us your CV
                 and we&apos;ll be in touch when a suitable role opens.
               </p>
+              <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-4 py-3 text-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--color-navy-900)] text-amber-400">
+                  <Icon name="mail" size={17} />
+                </span>
+                <div>
+                  <span className="block text-xs font-medium text-[var(--ink-500)]">
+                    Or email your CV directly to
+                  </span>
+                  <a
+                    href="mailto:career@adam.qa"
+                    className="font-semibold text-[var(--heading)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    career@adam.qa
+                  </a>
+                </div>
+              </div>
             </div>
             <div className="rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--shadow-card)] sm:p-8">
               <ContactForm variant="careers" subjectPrefix="Speculative application" />

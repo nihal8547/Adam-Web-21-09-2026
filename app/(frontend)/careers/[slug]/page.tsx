@@ -108,7 +108,14 @@ export default async function RolePage({ params }: { params: Promise<{ slug: str
               Apply for this role
             </h2>
             <p className="mt-1.5 text-[0.9rem] text-[var(--body)]">
-              Attach your CV and we&apos;ll be in touch.
+              Attach your CV and we&apos;ll be in touch, or email{" "}
+              <a
+                href="mailto:career@adam.qa"
+                className="font-semibold text-[var(--heading)] underline underline-offset-2 hover:text-[var(--accent)]"
+              >
+                career@adam.qa
+              </a>
+              .
             </p>
             <div className="mt-5">
               <ContactForm variant="careers" subjectPrefix={role.title} />
