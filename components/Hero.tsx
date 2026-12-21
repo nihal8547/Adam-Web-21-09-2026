@@ -53,8 +53,8 @@ function Hero({
   // Dynamic slides driven by the Admin Panel CMS
   const heroSlides: HeroSlide[] = useMemo(() => {
     // 1. Primary slide constructed from CMS Hero H1, Sub & Media
-    const cmsH1 = h1 || "QCDD Approved Fire Protection & Underground Leak Detection Contractor in Qatar";
-    const cmsSub = sub || "Turnkey Civil Defence approval, automatic fire alarm and sprinkler systems, industrial HVAC, and precision water leak detection across Doha and Qatar.";
+    const cmsH1 = h1 !== undefined ? h1.trim() : "QCDD Approved Fire Protection & Underground Leak Detection Contractor in Qatar";
+    const cmsSub = sub !== undefined ? sub.trim() : "";
     const cmsImage = media?.poster || "/images/hero-bg.jpg";
     const cmsAlt = media?.posterAlt || cmsH1;
     const { line1: primaryLine1, line2: primaryLine2 } = splitHeading(cmsH1);
@@ -148,9 +148,9 @@ function Hero({
 
       {/* Overlaid content, bottom-left */}
       <Container className="relative z-10 w-full pb-16 md:pb-20 lg:pb-24">
-        {eyebrow && (
+        {eyebrow?.trim() && (
           <div className="hero-fade-1 mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--color-brand-500)]/40 bg-[var(--color-navy-950)]/70 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-400)] backdrop-blur-md">
-            {eyebrow}
+            {eyebrow.trim()}
           </div>
         )}
 
@@ -168,18 +168,20 @@ function Hero({
           {active.line2 && <span className="block leading-tight">{active.line2}</span>}
         </h1>
 
-        <p
-          key={`sub-${currentSlide}`}
-          className={cn(
-            "hero-fade-2 mt-2.5 max-w-[45ch] text-sm md:text-base font-normal !text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] transition-all duration-700 ease-out",
-            isAnimating
-              ? "opacity-0 translate-y-2.5"
-              : "opacity-100 translate-y-0",
-          )}
-          style={{ color: "rgba(255, 255, 255, 0.9)" }}
-        >
-          {active.sub}
-        </p>
+        {active.sub && (
+          <p
+            key={`sub-${currentSlide}`}
+            className={cn(
+              "hero-fade-2 mt-2.5 max-w-[45ch] text-sm md:text-base font-normal !text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)] transition-all duration-700 ease-out",
+              isAnimating
+                ? "opacity-0 translate-y-2.5"
+                : "opacity-100 translate-y-0",
+            )}
+            style={{ color: "rgba(255, 255, 255, 0.9)" }}
+          >
+            {active.sub}
+          </p>
+        )}
       </Container>
     </section>
   );

@@ -23,7 +23,7 @@ import { getAllProjects } from "@/lib/cms/projects";
 import { getHome } from "@/lib/cms/home";
 import { getTestimonials, getClients } from "@/lib/cms/misc";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "QCDD Approved Fire Protection & MEP Contractor in Qatar | Adam",

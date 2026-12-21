@@ -210,9 +210,9 @@ export async function getHome(): Promise<HomeData> {
 
     return {
       hero: {
-        eyebrow: g.heroEyebrow || fallback.hero.eyebrow,
-        h1: g.heroH1 || fallback.hero.h1,
-        sub: g.heroSub || fallback.hero.sub,
+        eyebrow: typeof g.heroEyebrow === "string" ? g.heroEyebrow.trim() : "",
+        h1: typeof g.heroH1 === "string" && g.heroH1.trim() ? g.heroH1.trim() : fallback.hero.h1,
+        sub: typeof g.heroSub === "string" ? g.heroSub.trim() : "",
         primaryCta: {
           label: g.primaryCtaLabel || fallback.hero.primaryCta.label,
           href: g.primaryCtaHref || fallback.hero.primaryCta.href,
