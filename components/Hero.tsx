@@ -149,7 +149,10 @@ function Hero({
       {/* Overlaid content, bottom-left */}
       <Container className="relative z-10 w-full pb-16 md:pb-20 lg:pb-24">
         {eyebrow?.trim() && (
-          <div className="hero-fade-1 mb-2 inline-flex items-center gap-2 rounded-full border border-[var(--color-brand-500)]/40 bg-[var(--color-navy-950)]/70 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand-400)] backdrop-blur-md">
+          <div
+            className="hero-fade-1 mb-2 inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-slate-950/75 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300 backdrop-blur-md shadow-sm"
+            style={{ color: "#fcd34d" }}
+          >
             {eyebrow.trim()}
           </div>
         )}
