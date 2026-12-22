@@ -131,7 +131,7 @@ export default function ExpertiseShowcase3D({
     <section
       id="expertise"
       className={cn(
-        "relative overflow-hidden bg-[var(--surface)] py-12 md:py-16 border-b border-[var(--border)]",
+        "relative overflow-hidden bg-[var(--surface)] py-14 md:py-16 border-b border-[var(--border)]",
         className,
       )}
       aria-label="Specialized Engineering Technology"

@@ -452,7 +452,7 @@ export default function CertificationsSection({
   return (
     <section
       id="certifications"
-      className="bg-white py-16 md:py-24 border-b border-[var(--border)] relative overflow-hidden"
+      className="bg-white py-14 md:py-16 border-b border-[var(--border)] relative overflow-hidden"
       aria-label="Certifications & Regulatory Accreditations in Qatar"
     >
       {/* Decorative ambient gradients */}

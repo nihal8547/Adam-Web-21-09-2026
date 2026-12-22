@@ -94,7 +94,7 @@ function Hero({
   return (
     <section
       aria-label="Hero"
-      className="relative flex h-screen min-h-screen h-[100dvh] min-h-[100dvh] items-end overflow-hidden"
+      className="relative flex min-h-[540px] h-[85vh] max-h-[820px] items-end overflow-hidden"
     >
       {/* Background slide images or video */}
       {heroSlides.map((slide, idx) => (
@@ -147,7 +147,7 @@ function Hero({
       />
 
       {/* Overlaid content, bottom-left */}
-      <Container className="relative z-10 w-full pb-16 md:pb-20 lg:pb-24">
+      <Container className="relative z-10 w-full pb-14 sm:pb-16">
         {eyebrow?.trim() && (
           <div
             className="hero-fade-1 mb-2 inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-slate-950/75 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300 backdrop-blur-md shadow-sm"
@@ -160,7 +160,7 @@ function Hero({
         <h1
           key={`title-${currentSlide}`}
           className={cn(
-            "hero-fade-1 mt-3 max-w-4xl text-base sm:text-lg md:text-xl lg:text-2xl font-semibold !text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] leading-tight transition-all duration-700 ease-out",
+            "hero-fade-1 mt-3 max-w-4xl text-xl sm:text-2xl font-semibold !text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.6)] leading-tight transition-all duration-700 ease-out",
             isAnimating
               ? "opacity-0 translate-y-2.5"
               : "opacity-100 translate-y-0",

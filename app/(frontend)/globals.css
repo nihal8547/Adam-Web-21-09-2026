@@ -49,17 +49,17 @@
   --radius-sm: 4px;
   --radius-md: 12px;
 
-  /* Fluid type scale (clamp) — 14 → 72 */
-  --text-eyebrow: 0.8125rem; /* 13px */
-  --text-xs: 0.875rem; /* 14 */
-  --text-sm: 1rem; /* 16 */
-  --text-base: 1.125rem; /* 18 */
-  --text-lg: 1.25rem; /* 20 */
-  --text-xl: 1.5rem; /* 24 */
-  --text-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2rem); /* 28–32 */
-  --text-3xl: clamp(2rem, 1.5rem + 2.4vw, 2.625rem); /* 32–42 */
-  --text-4xl: clamp(2.5rem, 1.8rem + 3.4vw, 3.5rem); /* 40–56 */
-  --text-5xl: clamp(3rem, 2rem + 4.8vw, 4.5rem); /* 48–72 */
+  /* Uniform type scale — consistent across all devices */
+  --text-eyebrow: 0.75rem; /* 12px */
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.375rem; /* 22px */
+  --text-2xl: 1.625rem; /* 26px */
+  --text-3xl: 1.875rem; /* 30px */
+  --text-4xl: 2.25rem; /* 36px */
+  --text-5xl: 2.75rem; /* 44px */
 
   /* Shadows — barely-there */
   --shadow-card: 0 1px 2px rgba(18, 18, 18, 0.06);
@@ -103,6 +103,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -118,6 +119,7 @@
     font-weight: 400; /* Roboto Regular for texts */
     font-size: var(--text-base);
     line-height: 1.65;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }

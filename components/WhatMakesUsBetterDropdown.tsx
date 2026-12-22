@@ -60,7 +60,7 @@ export default function WhatMakesUsBetterDropdown() {
   return (
     <section
       id="why-us"
-      className="relative overflow-hidden bg-[var(--color-navy-900)] text-white py-16 md:py-24"
+      className="relative overflow-hidden bg-[var(--color-navy-900)] text-white py-14 md:py-16"
       aria-labelledby="why-us-heading"
     >
       {/* Subtle ambient light accents */}
@@ -73,7 +73,7 @@ export default function WhatMakesUsBetterDropdown() {
         className="pointer-events-none absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-[var(--color-brand-500)]/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1280px] px-5 sm:px-6">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           {/* Left Column: Heading + 3 Icons in the same row */}
           <Reveal>

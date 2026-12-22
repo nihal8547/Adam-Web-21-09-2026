@@ -95,7 +95,7 @@ export default async function HomePage() {
       {/* Who We Are / What Drives Us band — modern architectural layout */}
       <section
         id="about"
-        className="relative overflow-hidden bg-[var(--color-navy-900)] text-white pt-16 pb-24 sm:pb-32 lg:pb-36"
+        className="relative overflow-hidden bg-[var(--color-navy-900)] text-white pt-14 pb-20 sm:pb-24"
         aria-labelledby="about-heading"
       >
         {/* Subtle decorative background blur */}
@@ -205,7 +205,7 @@ export default async function HomePage() {
       {/* Our Projects Section with Abstract Architectural Graphics on the White Flanks */}
       <section
         id="projects"
-        className="relative bg-white py-10 md:py-14 text-slate-900 overflow-hidden"
+        className="relative bg-white py-14 md:py-16 text-slate-900 overflow-hidden"
         aria-labelledby="projects-heading"
       >
         {/* Abstract Background Model — Left Side Architectural Arcs & Dot Matrix */}
@@ -347,7 +347,7 @@ export default async function HomePage() {
           </svg>
         </div>
 
-        <Container className="relative z-10 py-16 md:py-20">
+        <Container className="relative z-10 py-14 md:py-16">
           <SectionHeading
             eyebrow="Our Services"
             title="Complete fire protection & MEP capability"
@@ -387,7 +387,7 @@ export default async function HomePage() {
         className="border-t border-[var(--border)] bg-[var(--surface-alt)]"
         aria-label="About Faisal Bin Ejayan Group and Adam Technical Services"
       >
-        <Container className="py-16">
+        <Container className="py-14 md:py-16">
           <Reveal className="mx-auto max-w-4xl text-center">
             <span className="text-[var(--color-brand-500)]">
               <Icon name="quote" size={44} className="mx-auto" />
@@ -446,7 +446,7 @@ export default async function HomePage() {
         className="bg-[var(--surface)]"
         aria-labelledby="testimonials-heading"
       >
-        <Container className="py-16 md:py-20">
+        <Container className="py-14 md:py-16">
           <SectionHeading
             eyebrow="Testimonials"
             title="What our clients say"
@@ -466,7 +466,7 @@ export default async function HomePage() {
         className="bg-[var(--surface-alt)]"
         aria-label="Trusted clients and partners of Adam Technical Services across Qatar"
       >
-        <Container className="py-14">
+        <Container className="py-14 md:py-16">
           <Reveal>
             <p className="text-center text-[0.85rem] font-semibold uppercase tracking-[0.14em] text-[var(--body)]">
               Trusted by clients and partners across Qatar
@@ -481,7 +481,7 @@ export default async function HomePage() {
       {/* Let's Connect — Clean Architectural Consultation Model */}
       <section
         id="contact"
-        className="relative bg-[var(--color-navy-900)] text-white py-14 md:py-20 border-t border-white/10"
+        className="relative bg-[var(--color-navy-900)] text-white py-14 md:py-16 border-t border-white/10"
         aria-labelledby="contact-heading"
       >
         <Container>

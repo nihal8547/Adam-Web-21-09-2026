@@ -124,7 +124,7 @@ export default function ProjectGalleryInteractive({
 
   return (
     <section className="bg-white" id="gallery" aria-labelledby="gallery-heading">
-      <Container className="py-16 md:py-20">
+      <Container className="py-14 md:py-16">
         <SectionHeading
           eyebrow={eyebrow || "Project Gallery"}
           title={heading || "Fire Protection & MEP Engineering Projects in Qatar"}
