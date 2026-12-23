@@ -80,7 +80,7 @@ export default function OurWorkSwipeShowcase({ projects = [] }: Props) {
             Our Projects
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-600 max-w-xl leading-relaxed">
-            QCDD-certified life safety, MEP, and HVAC systems engineered across landmark Qatar developments.
+            QCDD-certified life safety, HVAC, and ACMV systems engineered across landmark Qatar developments.
           </p>
         </div>
 
