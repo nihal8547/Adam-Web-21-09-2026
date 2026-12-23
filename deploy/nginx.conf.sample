@@ -14,8 +14,8 @@ server {
     # Prevent web server banner / version disclosure
     server_tokens off;
 
-    # Allow large media and video uploads through the proxy to Payload.
-    client_max_body_size 60m;
+    # Allow large media and video uploads (up to 200MB + overhead) through the proxy to Payload.
+    client_max_body_size 210m;
 
     # Block access to hidden files and directories (e.g. .git, .env)
     location ~ /\. {

@@ -47,10 +47,10 @@ export const Media: CollectionConfig = {
       ({ req, operation }) => {
         if ((operation === "create" || operation === "update") && req.file) {
           const isVideo = req.file.mimetype?.startsWith("video/");
-          const maxBytes = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024; // 50MB for videos, 10MB for images/docs
+          const maxBytes = isVideo ? 200 * 1024 * 1024 : 10 * 1024 * 1024; // 200MB for videos, 10MB for images/docs
           if (req.file.size > maxBytes) {
             throw new Error(
-              `File size exceeds maximum allowed limit of ${isVideo ? "50MB" : "10MB"}.`,
+              `File size exceeds maximum allowed limit of ${isVideo ? "200MB" : "10MB"}.`,
             );
           }
         }
