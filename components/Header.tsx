@@ -25,13 +25,20 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
-  const isTransparent = !scrolled;
+  const isLightTopPage =
+    pathname.startsWith("/projects/") ||
+    pathname.startsWith("/careers/") ||
+    pathname.startsWith("/blog/") ||
+    pathname === "/privacy-policy" ||
+    pathname === "/terms-of-service";
+
+  const isTransparent = !scrolled && !isLightTopPage;
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled
+        !isTransparent
           ? "bg-white/95 backdrop-blur-md shadow-sm py-2.5"
           : "pt-4 md:pt-6 bg-gradient-to-b from-black/40 to-transparent",
       )}

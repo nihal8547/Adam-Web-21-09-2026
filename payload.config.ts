@@ -114,6 +114,11 @@ export default buildConfig({
     }),
   ],
   sharp,
+  upload: {
+    limits: {
+      fileSize: 200 * 1024 * 1024, // 200MB max upload (videos up to 200MB)
+    },
+  },
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },

@@ -16,7 +16,7 @@ export default function Logo({
     <Link
       href="/"
       aria-label="Adam Technical Services W.L.L. — home"
-      className={cn("inline-flex items-center gap-1.5 group", className)}
+      className={cn("relative z-20 inline-flex items-center gap-1.5 cursor-pointer group", className)}
     >
       <Image
         src="/logo.png"
