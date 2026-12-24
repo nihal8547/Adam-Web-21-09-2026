@@ -94,7 +94,7 @@ function Hero({
   return (
     <section
       aria-label="Hero"
-      className="relative flex min-h-[540px] h-[85vh] max-h-[820px] items-end overflow-hidden"
+      className="relative flex h-screen min-h-screen h-[100dvh] min-h-[100dvh] items-end overflow-hidden"
     >
       {/* Background slide images or video */}
       {heroSlides.map((slide, idx) => (
