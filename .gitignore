@@ -34,6 +34,8 @@ yarn-error.log*
 # payload cms — uploaded media (stored on a persistent volume in production)
 /media
 /public/media
+/public/videos
+*.mov
 
 # database and media backups
 /backups

@@ -107,15 +107,15 @@ function Hero({
         >
           {slide.video ? (
             <video
+              src={slide.video}
               className="absolute inset-0 h-full w-full object-cover"
               autoPlay
               muted
               loop
               playsInline
+              preload="auto"
               poster={slide.image || "/images/hero-bg.jpg"}
-            >
-              <source src={slide.video} />
-            </video>
+            />
           ) : (
             <Image
               src={slide.image}
@@ -130,14 +130,14 @@ function Hero({
         </div>
       ))}
 
-      {/* Cinematic dark gradients for legibility */}
+      {/* Subtle black overlay in front of video/image for legibility */}
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-gradient-to-t from-[var(--color-navy-950)] via-[var(--color-navy-950)]/60 to-black/30"
+        className="absolute inset-0 z-[1] bg-black/45"
       />
       <div
         aria-hidden
-        className="absolute inset-0 z-[1] bg-gradient-to-r from-[var(--color-navy-950)]/80 via-transparent to-transparent"
+        className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/20 to-black/15"
       />
 
       {/* Subtle brand bar */}
