@@ -41,7 +41,6 @@ function splitHeading(text: string): { line1: string; line2?: string } {
 }
 
 function Hero({
-  eyebrow,
   h1,
   sub,
   media,
@@ -178,15 +177,6 @@ function Hero({
 
       {/* Overlaid content, bottom-left */}
       <Container className="relative z-10 w-full pb-14 sm:pb-16">
-        {eyebrow?.trim() && (
-          <div
-            className="hero-fade-1 mb-2 inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-slate-950/75 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-300 backdrop-blur-md shadow-sm"
-            style={{ color: "#fcd34d" }}
-          >
-            {eyebrow.trim()}
-          </div>
-        )}
-
         <h1
           key={`title-${currentSlide}`}
           className={cn(
