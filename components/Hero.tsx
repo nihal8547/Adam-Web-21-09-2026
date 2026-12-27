@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import Container from "@/components/Container";
 import { cn } from "@/lib/cn";
@@ -51,6 +51,7 @@ function Hero({
   const [isAnimating, setIsAnimating] = useState(false);
   const [canStreamVideo, setCanStreamVideo] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   // Defer backend video streaming until after initial page paint so frontend load stays fast
   useEffect(() => {
@@ -124,6 +125,7 @@ function Hero({
           />
           {slide.video && canStreamVideo && (
             <video
+              ref={idx === currentSlide ? videoRef : undefined}
               src={slide.video}
               className={cn(
                 "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
@@ -133,8 +135,26 @@ function Hero({
               muted
               loop
               playsInline
-              preload="metadata"
-              onCanPlay={() => setVideoReady(true)}
+              preload="auto"
+              onCanPlay={() => {
+                setVideoReady(true);
+                videoRef.current?.play().catch(() => {});
+              }}
+              onEnded={(e) => {
+                const v = e.currentTarget;
+                v.currentTime = 0;
+                v.play().catch(() => {});
+              }}
+              onStalled={(e) => {
+                const v = e.currentTarget;
+                v.play().catch(() => {});
+              }}
+              onPause={(e) => {
+                const v = e.currentTarget;
+                if (!v.ended) {
+                  v.play().catch(() => {});
+                }
+              }}
             />
           )}
         </div>
