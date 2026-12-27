@@ -49,6 +49,14 @@ function Hero({
 }: HeroProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [canStreamVideo, setCanStreamVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  // Defer backend video streaming until after initial page paint so frontend load stays fast
+  useEffect(() => {
+    const id = window.setTimeout(() => setCanStreamVideo(true), 150);
+    return () => window.clearTimeout(id);
+  }, []);
 
   // Dynamic slides driven by the Admin Panel CMS
   const heroSlides: HeroSlide[] = useMemo(() => {
@@ -105,26 +113,28 @@ function Hero({
             idx === currentSlide ? "opacity-100 z-0" : "opacity-0 -z-10 pointer-events-none",
           )}
         >
-          {slide.video ? (
+          <Image
+            src={slide.image}
+            alt={slide.alt || slide.line1 || "Adam Technical Services"}
+            fill
+            sizes="100vw"
+            priority={idx === 0}
+            unoptimized
+            className="object-cover object-center"
+          />
+          {slide.video && canStreamVideo && (
             <video
               src={slide.video}
-              className="absolute inset-0 h-full w-full object-cover"
+              className={cn(
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
+                videoReady ? "opacity-100" : "opacity-0",
+              )}
               autoPlay
               muted
               loop
               playsInline
-              preload="auto"
-              poster={slide.image || "/images/hero-bg.jpg"}
-            />
-          ) : (
-            <Image
-              src={slide.image}
-              alt={slide.alt || slide.line1 || "Adam Technical Services"}
-              fill
-              sizes="100vw"
-              priority={idx === 0}
-              unoptimized
-              className="object-cover object-center"
+              preload="metadata"
+              onCanPlay={() => setVideoReady(true)}
             />
           )}
         </div>
