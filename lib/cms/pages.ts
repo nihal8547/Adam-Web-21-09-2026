@@ -2,11 +2,24 @@
 import { fromCms } from "@/lib/cms/client";
 import { about, whyChooseUs, qcddPage, internationalWorking } from "@/content/company";
 
+export type CoreValueItem = {
+  icon: string;
+  title: string;
+  description: string;
+  tag: string;
+};
+
 export type AboutData = {
   hero: { eyebrow: string; heading: string; body: string };
   story: { heading: string; body: string[] };
   mission: { heading: string; body: string };
   vision: { heading: string; body: string };
+  coreValuesSection: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    items: CoreValueItem[];
+  };
   whyChooseUs: { q: string; a: string }[];
 };
 
@@ -16,11 +29,27 @@ export async function getAboutPage(): Promise<AboutData> {
     story: { heading: about.story.heading, body: [...about.story.body] },
     mission: { ...about.mission },
     vision: { ...about.vision },
+    coreValuesSection: {
+      eyebrow: about.coreValuesSection.eyebrow,
+      heading: about.coreValuesSection.heading,
+      description: about.coreValuesSection.description,
+      items: about.coreValuesSection.items.map((item) => ({ ...item })),
+    },
     whyChooseUs: whyChooseUs.map((f) => ({ q: f.q, a: f.a })),
   };
   return fromCms(async (payload) => {
     const g: any = await payload.findGlobal({ slug: "about-page", depth: 0 });
-    if (!g || (!g.storyHeading && !(g.whyChooseUs ?? []).length)) return null;
+    if (!g || (!g.storyHeading && !(g.whyChooseUs ?? []).length && !(g.coreValues ?? []).length)) {
+      return null;
+    }
+    const cmsCoreValues: CoreValueItem[] = (g.coreValues ?? [])
+      .filter((v: any) => v && v.title && v.description)
+      .map((v: any) => ({
+        icon: v.icon || "shield",
+        title: v.title,
+        description: v.description,
+        tag: v.tag || "Adam Core Value",
+      }));
     return {
       hero: {
         eyebrow: g.heroEyebrow || fallback.hero.eyebrow,
@@ -38,6 +67,12 @@ export async function getAboutPage(): Promise<AboutData> {
       vision: {
         heading: g.visionHeading || fallback.vision.heading,
         body: g.visionBody || fallback.vision.body,
+      },
+      coreValuesSection: {
+        eyebrow: g.coreValuesEyebrow || fallback.coreValuesSection.eyebrow,
+        heading: g.coreValuesHeading || fallback.coreValuesSection.heading,
+        description: g.coreValuesDescription || fallback.coreValuesSection.description,
+        items: cmsCoreValues.length > 0 ? cmsCoreValues : fallback.coreValuesSection.items,
       },
       whyChooseUs: (g.whyChooseUs ?? []).map((f: any) => ({ q: f.q, a: f.a })),
     };

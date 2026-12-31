@@ -13,7 +13,7 @@ import { faqSchema } from "@/lib/jsonld";
 import { getAboutPage } from "@/lib/cms/pages";
 import { getHome } from "@/lib/cms/home";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Us | Adam Technical Services Qatar",
@@ -103,6 +103,44 @@ export default async function AboutPage() {
           ))}
         </Container>
       </section>
+
+      {/* Our Core Values — Admin Editable */}
+      {about.coreValuesSection.items.length > 0 && (
+        <section id="core-values" className="bg-[var(--surface)] py-16 md:py-24 border-b border-slate-200/80">
+          <Container>
+            <Reveal>
+              <SectionHeading
+                eyebrow={about.coreValuesSection.eyebrow}
+                title={about.coreValuesSection.heading}
+                description={about.coreValuesSection.description}
+                align="center"
+                as="h2"
+              />
+            </Reveal>
+            <div className="mt-12 grid gap-8 md:grid-cols-2">
+              {about.coreValuesSection.items.map((val, i) => (
+                <Reveal key={`${val.title}-${i}`} delay={i * 80}>
+                  <div className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60 hover:shadow-xl">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-navy-900)] text-amber-400 shadow-md transition-transform duration-300 group-hover:scale-105">
+                      <Icon name={val.icon as never} size={26} />
+                    </span>
+                    <h3 className="mt-6 text-2xl font-bold text-slate-900 leading-snug">
+                      {val.title}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-slate-600 flex-1">
+                      {val.description}
+                    </p>
+                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
+                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                      <span>{val.tag || "Adam Core Value"}</span>
+                    </div>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
 
       {/* Stats — 6-column credentials grid */}
       <section className="bg-white border-y border-[var(--border)] shadow-sm">

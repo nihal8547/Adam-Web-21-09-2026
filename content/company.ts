@@ -149,6 +149,42 @@ export const about = {
     heading: "Our Strategic Vision",
     body: "To be Qatar's recognized engineering partner of choice for certified fire protection, HVAC, ACMV, and multi-disciplinary MEP contracting.",
   },
+  coreValuesSection: {
+    eyebrow: "Our Principles",
+    heading: "Our Core Values",
+    description:
+      "The engineering standards and principles that guide every fire protection, HVAC, and MEP project we deliver across Qatar.",
+    items: [
+      {
+        icon: "shield",
+        title: "Safety & Compliance First",
+        description:
+          "Every life-safety, fire protection, and MEP installation is engineered to strict QCDD and NFPA codes — protecting lives, buildings, and critical infrastructure without compromise.",
+        tag: "Adam Core Value",
+      },
+      {
+        icon: "star",
+        title: "Engineering Excellence",
+        description:
+          "We combine certified technical expertise, UL/FM-listed equipment, and precision commissioning to deliver dependable performance across commercial and industrial developments in Qatar.",
+        tag: "Adam Core Value",
+      },
+      {
+        icon: "check",
+        title: "Accountability & Integrity",
+        description:
+          "Transparent communication, honest technical assessments, and on-schedule project handover — backed by complete documentation and smooth Civil Defence approvals.",
+        tag: "Adam Core Value",
+      },
+      {
+        icon: "clock",
+        title: "24/7 Responsive Support",
+        description:
+          "Dedicated emergency response teams and preventive Annual Maintenance Contracts ensuring continuous system readiness and peace of mind across Doha and Qatar.",
+        tag: "Adam Core Value",
+      },
+    ],
+  },
 };
 
 /** About "Why Choose Us" 8-item accordion → also FAQPage schema. */

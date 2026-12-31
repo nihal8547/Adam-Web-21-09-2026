@@ -19,7 +19,11 @@ const qa = (name: string) => ({
   ],
 });
 
-/** About page content (hero, story, mission, vision, why-choose-us FAQ). */
+const CORE_VALUE_ICONS = ["shield", "star", "check", "team", "bolt", "clock", "grid", "support"].map(
+  (v) => ({ label: v, value: v }),
+);
+
+/** About page content (hero, story, mission, vision, core values, why-choose-us FAQ). */
 export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About Page",
@@ -43,6 +47,68 @@ export const AboutPage: GlobalConfig = {
       fields: [
         { name: "missionBody", type: "textarea", admin: { width: "50%" } },
         { name: "visionBody", type: "textarea", admin: { width: "50%" } },
+      ],
+    },
+    {
+      type: "collapsible",
+      label: "Our Core Values",
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            {
+              name: "coreValuesEyebrow",
+              type: "text",
+              defaultValue: "Our Principles",
+              admin: { width: "50%" },
+            },
+            {
+              name: "coreValuesHeading",
+              type: "text",
+              defaultValue: "Our Core Values",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          name: "coreValuesDescription",
+          type: "textarea",
+          defaultValue:
+            "The engineering standards and principles that guide every fire protection, HVAC, and MEP project we deliver across Qatar.",
+        },
+        {
+          name: "coreValues",
+          type: "array",
+          labels: { singular: "Core Value", plural: "Core Values" },
+          fields: [
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "title",
+                  type: "text",
+                  required: true,
+                  admin: { width: "60%" },
+                },
+                {
+                  name: "icon",
+                  type: "select",
+                  options: CORE_VALUE_ICONS,
+                  defaultValue: "shield",
+                  admin: { width: "40%" },
+                },
+              ],
+            },
+            { name: "description", type: "textarea", required: true },
+            {
+              name: "tag",
+              type: "text",
+              defaultValue: "Adam Core Value",
+              admin: { description: "Optional footer label on card (e.g. Adam Core Value)." },
+            },
+          ],
+        },
       ],
     },
     qa("whyChooseUs"),

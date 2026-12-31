@@ -373,22 +373,49 @@ export async function runSeed(payload: Payload) {
   });
   }
 
-  // 11. About page global.
-  await payload.updateGlobal({
-    slug: "about-page",
-    data: {
-      heroEyebrow: about.hero.eyebrow,
-      heroHeading: about.hero.heading,
-      heroBody: about.hero.body,
-      storyHeading: about.story.heading,
-      storyBody: para(about.story.body),
-      missionHeading: about.mission.heading,
-      missionBody: about.mission.body,
-      visionHeading: about.vision.heading,
-      visionBody: about.vision.body,
-      whyChooseUs: whyChooseUs.map((f) => ({ q: f.q, a: f.a })),
-    },
-  });
+  // 11. About page global. Preserve existing CMS edits; seed missing sections.
+  const existingAbout: any = await payload.findGlobal({ slug: "about-page", depth: 0 }).catch(() => null);
+  if (!existingAbout || !existingAbout.storyHeading) {
+    await payload.updateGlobal({
+      slug: "about-page",
+      data: {
+        heroEyebrow: about.hero.eyebrow,
+        heroHeading: about.hero.heading,
+        heroBody: about.hero.body,
+        storyHeading: about.story.heading,
+        storyBody: para(about.story.body),
+        missionHeading: about.mission.heading,
+        missionBody: about.mission.body,
+        visionHeading: about.vision.heading,
+        visionBody: about.vision.body,
+        coreValuesEyebrow: about.coreValuesSection.eyebrow,
+        coreValuesHeading: about.coreValuesSection.heading,
+        coreValuesDescription: about.coreValuesSection.description,
+        coreValues: about.coreValuesSection.items.map((v) => ({
+          icon: v.icon,
+          title: v.title,
+          description: v.description,
+          tag: v.tag,
+        })),
+        whyChooseUs: whyChooseUs.map((f) => ({ q: f.q, a: f.a })),
+      },
+    });
+  } else if (!(existingAbout.coreValues ?? []).length) {
+    await payload.updateGlobal({
+      slug: "about-page",
+      data: {
+        coreValuesEyebrow: about.coreValuesSection.eyebrow,
+        coreValuesHeading: about.coreValuesSection.heading,
+        coreValuesDescription: about.coreValuesSection.description,
+        coreValues: about.coreValuesSection.items.map((v) => ({
+          icon: v.icon,
+          title: v.title,
+          description: v.description,
+          tag: v.tag,
+        })),
+      },
+    });
+  }
 
   // 12. QCDD page global.
   await payload.updateGlobal({
