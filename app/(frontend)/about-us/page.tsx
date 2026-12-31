@@ -121,10 +121,6 @@ export default async function AboutPage() {
                   align="left"
                   as="h2"
                 />
-                <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
-                  <span className="h-2 w-2 rounded-full bg-amber-500" />
-                  <span>{about.coreValuesSection.items.length} Core {about.coreValuesSection.items.length === 1 ? "Principle" : "Principles"}</span>
-                </div>
               </Reveal>
 
               {/* Right Value List */}
