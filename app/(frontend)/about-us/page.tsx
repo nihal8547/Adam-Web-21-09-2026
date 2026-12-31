@@ -104,39 +104,59 @@ export default async function AboutPage() {
         </Container>
       </section>
 
-      {/* Our Core Values — Admin Editable */}
+      {/* Our Core Values — Split Architectural Layout (Admin Editable) */}
       {about.coreValuesSection.items.length > 0 && (
-        <section id="core-values" className="bg-[var(--surface)] py-16 md:py-24 border-b border-slate-200/80">
+        <section
+          id="core-values"
+          className="relative overflow-hidden bg-white py-16 md:py-24 border-b border-slate-200/80"
+        >
           <Container>
-            <Reveal>
-              <SectionHeading
-                eyebrow={about.coreValuesSection.eyebrow}
-                title={about.coreValuesSection.heading}
-                description={about.coreValuesSection.description}
-                align="center"
-                as="h2"
-              />
-            </Reveal>
-            <div className="mt-12 grid gap-8 md:grid-cols-2">
-              {about.coreValuesSection.items.map((val, i) => (
-                <Reveal key={`${val.title}-${i}`} delay={i * 80}>
-                  <div className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-8 sm:p-10 shadow-lg shadow-slate-200/50 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/60 hover:shadow-xl">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-navy-900)] text-amber-400 shadow-md transition-transform duration-300 group-hover:scale-105">
-                      <Icon name={val.icon as never} size={26} />
-                    </span>
-                    <h3 className="mt-6 text-2xl font-bold text-slate-900 leading-snug">
-                      {val.title}
-                    </h3>
-                    <p className="mt-3 text-base leading-relaxed text-slate-600 flex-1">
-                      {val.description}
-                    </p>
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600">
-                      <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                      <span>{val.tag || "Adam Core Value"}</span>
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.35fr] lg:gap-16 items-start">
+              {/* Left Sticky Header */}
+              <Reveal className="lg:sticky lg:top-28">
+                <SectionHeading
+                  eyebrow={about.coreValuesSection.eyebrow}
+                  title={about.coreValuesSection.heading}
+                  description={about.coreValuesSection.description}
+                  align="left"
+                  as="h2"
+                />
+                <div className="mt-6 inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  <span className="h-2 w-2 rounded-full bg-amber-500" />
+                  <span>{about.coreValuesSection.items.length} Core {about.coreValuesSection.items.length === 1 ? "Principle" : "Principles"}</span>
+                </div>
+              </Reveal>
+
+              {/* Right Value List */}
+              <div className="flex flex-col gap-4">
+                {about.coreValuesSection.items.map((val, i) => (
+                  <Reveal key={`${val.title}-${i}`} delay={i * 75}>
+                    <div className="group relative flex flex-col sm:flex-row items-start gap-5 rounded-2xl border border-slate-200/90 border-l-4 border-l-[var(--color-navy-900)] bg-slate-50/70 p-6 sm:p-7 transition-all duration-300 hover:bg-white hover:border-l-amber-500 hover:shadow-lg hover:shadow-slate-200/60">
+                      <div className="flex items-center gap-3 shrink-0">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--color-navy-900)] text-amber-400 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                          <Icon name={val.icon as never} size={22} />
+                        </span>
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                            {val.title}
+                          </h3>
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 text-[0.68rem] font-bold uppercase tracking-wider text-amber-700">
+                            <span className="font-mono text-amber-600">0{i + 1}</span>
+                            <span>·</span>
+                            <span>{val.tag || "Adam Core Value"}</span>
+                          </span>
+                        </div>
+                        <p className="mt-2 text-sm sm:text-base leading-relaxed text-slate-600">
+                          {val.description}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Reveal>
-              ))}
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </Container>
         </section>
